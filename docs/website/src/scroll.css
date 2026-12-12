@@ -1,0 +1,138 @@
+/* =====================================================================
+   Scroll story layer. Active only when html has the class "scrolly"
+   (motion allowed). Scenes are driven by scroll.js with GSAP
+   ScrollTrigger and Lenis; without them the page reads normally.
+   ===================================================================== */
+
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+html.scrolly { overflow-x: clip; }
+html.scrolly .year .dial-box { overflow: clip; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* split words: each word rises out of its own mask */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* hero: the ivory veil that the visitor flies through into the next section */
+.hero-veil { position: absolute; inset: 0; z-index: 3; background: var(--ivory); opacity: 0; pointer-events: none; }
+html.scrolly .hero.settled .intro { transition: none; }
+html.scrolly .hero-bg { will-change: transform; }
+
+/* images driven by scroll lose their CSS transitions */
+html.scrolly #intro .ph img, html.scrolly #now .ph img, html.scrolly .chef .ph img,
+html.scrolly .rooms .ph img, html.scrolly .h-rail .card .ph img { transition: none; }
+
+/* philosophy stage: one dial, three statements */
+.phil-dial { display: none; }
+@media (min-width: 900px) {
+  html.scrolly .phil-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-bottom: clamp(72px, 9vw, 128px); min-height: min(78vh, 640px); }
+  html.scrolly .phil-dial { display: block; width: min(100%, 460px); justify-self: center; }
+  html.scrolly .phil-dial svg { width: 100%; height: auto; overflow: visible; }
+  html.scrolly .phil-dial .lbl { font: 400 22px var(--serif); fill: var(--soft); transition: fill .4s; }
+  html.scrolly .phil-dial .lbl.on { fill: var(--champagne); }
+  html.scrolly .phil-stage .triad { display: block; position: relative; min-height: 340px; margin: 0; }
+  html.scrolly .phil-stage .triad article { position: absolute; inset: 0 0 auto 0; border-top: 0; padding-top: 0; }
+  html.scrolly .phil-stage .triad article + article { opacity: 0; }
+  html.scrolly .phil-stage .triad svg { display: none; }
+  html.scrolly .phil-stage .triad h3 { font-size: clamp(40px, 4.6vw, 68px); line-height: 1.02; margin-bottom: 22px; }
+  html.scrolly .phil-stage .triad p { font-size: 19px; max-width: 34ch; }
+  html.scrolly .phil-stage .step-n { display: block; font: 500 15px var(--sans); letter-spacing: .04em; color: var(--champagne); margin-bottom: 18px; }
+}
+.step-n { display: none; }
+
+/* six journeys: a horizontal ride on vertical scroll */
+.jbar { display: none; }
+@media (min-width: 900px) {
+  html.h-rail #journeys { overflow: clip; }
+  html.h-rail .jpin { padding-top: 24px; }
+  html.h-rail #journeys .head { margin-bottom: 36px; }
+  html.h-rail .rail { overflow: visible; scroll-snap-type: none; padding-bottom: 0; width: max-content; will-change: transform; }
+  html.h-rail .card { flex: 0 0 clamp(250px, 22vw, 320px); }
+  html.h-rail .rail-ctrl { display: none; }
+  html.h-rail .jbar { display: flex; align-items: center; gap: 18px; margin-top: 28px; font-size: 14.5px; color: var(--soft); }
+  html.h-rail .jbar .track { position: relative; flex: 1; height: 1px; background: var(--rule); }
+  html.h-rail .jbar .track i { position: absolute; left: 0; top: -1px; height: 3px; width: 100%; background: var(--gold); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  html.h-rail .jbar b { font: 500 22px var(--serif); color: var(--ivory); min-width: 2.6em; }
+  html.h-rail .jbar span { min-width: 18em; }
+}
+
+/* the evening: photographs change with the steps, the line fills */
+.eve-stack { position: relative; overflow: hidden; background: #1c1a17; }
+.eve-stack .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
+.eve-stack .layer.on { opacity: 1; }
+.eve-stack .layer img { transition: transform 6s linear; }
+.eve-stack .layer.on img { transform: scale(1.06); }
+html.scrolly .steps ol { position: relative; }
+@media (min-width: 900px) {
+  html.scrolly .steps ol::before, html.scrolly .steps ol::after { content: ""; position: absolute; left: -28px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  html.scrolly .steps ol::after { width: 2px; left: -28.5px; background: var(--gold); transform-origin: top; transform: scaleY(var(--prog, 0)); }
+  html.scrolly .steps li { opacity: .38; transition: opacity .6s var(--ease); }
+  html.scrolly .steps li.active, html.scrolly .steps li.past { opacity: 1; }
+  html.scrolly .steps li.past time { color: var(--bronze); }
+}
+
+/* the pass: on desktop the scroll opens it and presses the stamps */
+.scroll-hint { display: none; }
+@media (min-width: 900px) {
+  html.scrolly .pass-ctrl .btns, html.scrolly .stamp-btns { display: none; }
+  html.scrolly .scroll-hint { display: block; font-size: 15px; color: var(--soft); }
+  html.scrolly .book-in, html.scrolly .cover, html.scrolly .ring .stamp, html.scrolly .master svg { transition: none; }
+}
+
+/* gallery columns move at different speeds */
+@media (min-width: 900px) {
+  html.scrolly .masonry.cols3 { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); align-items: start; }
+  html.scrolly .gcol { display: grid; gap: clamp(12px, 1.6vw, 22px); will-change: transform; }
+  html.scrolly .gcol .tile { margin: 0; }
+}
+
+/* the year dial and closing dial are turned by the scroll */
+html.scrolly #yearDial .hand, html.scrolly #yearDial .spin { transition: none; }
+
+/* chrono: a small dial whose hand follows the whole page */
+.chrono { display: none; }
+@media (min-width: 900px) {
+  html.scrolly .chrono { position: fixed; left: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border: 1px solid var(--rule); background: rgba(16,16,16,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s var(--ease); pointer-events: none; }
+  html.scrolly .chrono.on { opacity: 1; transform: none; }
+  html.scrolly .chrono.on.off { opacity: 0; transform: translateY(10px); }
+  html.scrolly .pass-grid .manual-note { display: none; }
+  html.scrolly .chrono svg { width: 40px; height: 40px; }
+  html.scrolly .chrono span { font-size: 13.5px; color: var(--soft); letter-spacing: .02em; white-space: nowrap; }
+  html.scrolly .chrono b { display: block; font: 500 15px var(--serif); color: var(--ivory); letter-spacing: .01em; }
+}
+
+/* our mark: the sign is held in view while its parts are explained */
+html.scrolly .mark-fig { position: sticky; top: calc(50vh - var(--mk) / 2); }
+html.scrolly .mp { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; border-top: 0; padding: 0; opacity: .26; transition: opacity .6s var(--ease); }
+html.scrolly .mp.on { opacity: 1; }
+html.scrolly .mark-parts::after { content: ""; display: block; height: 14vh; }
+.mk .part { transition: opacity .7s var(--ease); }
+.mk.live .part { opacity: .3; }
+.mk.live.a0 .p-ring, .mk.live.a1 .p-marks, .mk.live.a1 .p-nums, .mk.live.a2 .p-spoon, .mk.live.a3 .p-pivot,
+.mk.live.a4 .p-spoon, .mk.live.a4 .p-arc, .mk.live.a4 .p-pivot, .mk.live.a4 .p-nums { opacity: 1; }
+.mk.live.a4 .p-nums text:not(.cur) { opacity: .3; }
+.mk.live .draw { stroke-dasharray: 1.01; stroke-dashoffset: 1.01; transition: stroke-dashoffset 1.8s var(--ease); }
+.mk.live.r0 .draw { stroke-dashoffset: 0; }
+.mk.live .p-marks path { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .6s var(--ease); transition-delay: calc(var(--i) * 90ms); }
+.mk.live.r1 .p-marks path { transform: none; }
+.mk.live .p-nums text { opacity: 0; transition: opacity .6s var(--ease); transition-delay: calc(var(--i) * 90ms + 200ms); }
+.mk.live.r1 .p-nums text { opacity: 1; }
+.mk.live .rot { opacity: 0; transform: rotate(-90deg); transition: opacity .8s var(--ease), transform 1.8s var(--ease); }
+.mk.live.r2 .rot { opacity: 1; transform: rotate(30deg); }
+.mk.live.r4 .rot { transform: rotate(var(--today)); transition-duration: .8s, 2.4s; }
+.mk.live .p-pivot .ring, .mk.live .p-pivot .dot { opacity: 0; transition: opacity .6s var(--ease) .3s; }
+.mk.live.r2 .p-pivot .ring, .mk.live.r2 .p-pivot .dot { opacity: 1; }
+.mk.live.a3 .pulse { animation: mk-pulse 2.4s var(--ease) infinite; }
+@keyframes mk-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(6); } }
+.mk.live .p-arc path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.2s var(--ease) 1.2s, opacity .2s 1.2s; }
+.mk.live.r4 .p-arc path { stroke-dashoffset: 0; opacity: 1; }
+@media (max-width: 899.98px) {
+  html.scrolly .mark-fig { top: 0; z-index: 2; background: var(--charcoal); padding: 72px 0 12px; margin-top: -40px; }
+  html.scrolly .mark-head { padding-bottom: 36px; }
+  html.scrolly .mark-fig::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 36px; background: linear-gradient(var(--charcoal), rgba(23, 23, 23, 0)); pointer-events: none; }
+  html.scrolly .mark-grid { --mk: min(48vw, 46vh, 300px); }
+  html.scrolly .mp { min-height: 52vh; }
+}
